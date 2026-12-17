@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday ALIZAY</title>
+<meta name="claude:search" content="A birthday greeting website for a sister named Alizay. It has a big animated ALIZAY name, a cake where you blow out the candles, a heartfelt wish, and a balloon-popping game where you pop letters in order to spell ALIZAY. Colorful, playful, works on phones. Similar to a digital birthday card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff3f7;--ink:#2a1747;--card:#ffffff;--pink:#ff4d88;--gold:#ffb320;--mint:#14b890;--soft:#6b5a86;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1440;--ink:#fff4e6;--card:#2a2062;--pink:#ff6b9c;--gold:#ffc54a;--mint:#5fe3c0;--soft:#c4b8e8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1440;--ink:#fff4e6;--card:#2a2062;--pink:#ff6b9c;--gold:#ffc54a;--mint:#5fe3c0;--soft:#c4b8e8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:18px;line-height:1.6;overflow-x:hidden}
+h1,h2,.name{font-family:'Bagel Fat One','Trebuchet MS',system-ui,sans-serif;font-weight:400;margin:0}
+section{max-width:760px;margin:0 auto;padding:56px 20px}
+.hero{text-align:center;padding-top:64px}
+.hero p{color:var(--soft);margin:0 0 8px}
+.name{display:flex;justify-content:center;flex-wrap:wrap;font-size:clamp(56px,17vw,128px);line-height:1;margin:8px 0 20px}
+.name span{display:inline-block;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.name span:nth-child(odd){color:var(--pink)}
+.name span:nth-child(even){color:var(--gold)}
+.name span:nth-child(3n){color:var(--mint)}
+@keyframes pop{from{transform:translateY(60px) scale(.2) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+.hero h1{font-size:clamp(26px,6vw,38px)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:14px 28px;background:var(--pink);color:#fff;cursor:pointer;margin-top:20px;transition:transform .15s}
+.btn:active{transform:scale(.94)}
+.btn:focus-visible,.balloon:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cake{display:block;margin:28px auto 0;width:min(260px,70%)}
+.flame{transform-origin:center bottom;animation:flick .5s ease-in-out infinite alternate;transition:opacity .4s}
+.flame:nth-of-type(2){animation-delay:.15s}.flame:nth-of-type(3){animation-delay:.3s}
+.out .flame{opacity:0;animation:none}
+@keyframes flick{from{transform:scale(1,1)}to{transform:scale(.88,1.12) rotate(3deg)}}
+.wish{background:var(--card);border-radius:28px;padding:32px 28px;box-shadow:0 10px 30px rgba(120,60,160,.18)}
+.wish h2{font-size:clamp(28px,6vw,40px);margin-bottom:14px;color:var(--pink)}
+.wish p{margin:0 0 14px;max-width:62ch}
+.sig{font-weight:700;color:var(--mint)}
+.game h2{font-size:clamp(26px,6vw,36px);text-align:center}
+.game>p{text-align:center;color:var(--soft);margin:8px 0 18px}
+.slots{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.slot{width:46px;height:54px;border-radius:14px;border:3px dashed var(--soft);display:grid;place-items:center;font-family:'Bagel Fat One',system-ui,sans-serif;font-size:28px;color:transparent;transition:.2s}
+.slot.on{border-style:solid;border-color:var(--mint);color:var(--mint);background:var(--card);transform:translateY(-4px)}
+.slot.next{border-color:var(--gold)}
+.arena{position:relative;height:420px;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#8fd3ff,#ffe3f0);box-shadow:inset 0 0 0 3px var(--card);touch-action:manipulation}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .arena{background:linear-gradient(180deg,#3a2a8a,#7a3a8f)}}
+:root[data-theme="dark"] .arena{background:linear-gradient(180deg,#3a2a8a,#7a3a8f)}
+.balloon{position:absolute;bottom:-90px;width:60px;height:74px;border:0;border-radius:50% 50% 48% 48%;font-family:'Bagel Fat One',system-ui,sans-serif;font-size:28px;color:#fff;cursor:pointer;animation:rise linear forwards;padding:0}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:22px;background:rgba(255,255,255,.7)}
+@keyframes rise{to{transform:translateY(-560px)}}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-weight:700}
+.msg{text-align:center;margin-top:14px;min-height:56px;font-weight:700}
+.msg.win{color:var(--pink);font-size:22px}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
+footer{text-align:center;padding:30px 20px 50px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.name span,.flame{animation:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <p>Today is all about you</p>
+  <div class="name" aria-label="Alizay"><span style="animation-delay:.1s">A</span><span style="animation-delay:.25s">L</span><span style="animation-delay:.4s">I</span><span style="animation-delay:.55s">Z</span><span style="animation-delay:.7s">A</span><span style="animation-delay:.85s">Y</span></div>
+  <h1>Happy Birthday, ALIZAY!</h1>
+  <svg id="cake" class="cake" viewBox="0 0 200 190" role="img" aria-label="Birthday cake with three candles">
+    <g id="flames">
+      <path class="flame" d="M60 40c-8-10 0-20 0-28 8 8 8 18 0 28z" fill="#ffb320"/>
+      <path class="flame" d="M100 36c-8-10 0-20 0-28 8 8 8 18 0 28z" fill="#ffb320"/>
+      <path class="flame" d="M140 40c-8-10 0-20 0-28 8 8 8 18 0 28z" fill="#ffb320"/>
+    </g>
+    <rect x="56" y="42" width="8" height="38" rx="3" fill="#14b890"/>
+    <rect x="96" y="38" width="8" height="42" rx="3" fill="#ff4d88"/>
+    <rect x="136" y="42" width="8" height="38" rx="3" fill="#14b890"/>
+    <rect x="30" y="80" width="140" height="42" rx="12" fill="#ff8fb5"/>
+    <path d="M30 96c12 12 22 0 35 10s22-10 35 0 22 10 35 0 22-8 35-4v20H30z" fill="#fff"/>
+    <rect x="14" y="122" width="172" height="52" rx="14" fill="#ffb320"/>
+    <path d="M14 140c14 12 26 0 40 10s26-10 40 0 26 10 40 0 26-8 40-2v26H14z" fill="#ffe3a0" opacity=".8"/>
+  </svg>
+  <button class="btn" id="blow">Blow out the candles</button>
+</section>
+
+<section>
+  <div class="wish">
+    <h2>For my sister, ALIZAY</h2>
+    <p>You are not my sister by blood, but you are my sister in every way that matters. I chose you, and you chose me back.</p>
+    <p>Thank you for every laugh, every secret, and every time you stood by me. This world is a brighter place because you are in it.</p>
+    <p>On your birthday I wish you more happiness than you can hold, dreams that come true, and people who love you the way I do. I love you more than anything, ALIZAY.</p>
+    <p class="sig">Happy Birthday, my forever sister.</p>
+  </div>
+</section>
+
+<section class="game">
+  <h2>Pop the balloons</h2>
+  <p>Pop the balloons in order to spell ALIZAY. Tap the glowing letter next.</p>
+  <div class="slots" id="slots" aria-live="polite"></div>
+  <div class="arena" id="arena"></div>
+  <div class="hud"><span>Pops: <b id="pops">0</b></span><button class="btn" id="start" style="margin:0">Start game</button><span>Time: <b id="time">0</b>s</span></div>
+  <div class="msg" id="msg"></div>
+</section>
+
+<footer>Made with love, just for you, ALIZAY.</footer>
+
+<script>
+(function(){
+  var WORD="ALIZAY", cols=["#ff4d88","#ffb320","#14b890","#7b5cff","#ff7a3d"];
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function confetti(n){
+    if(reduce)return;
+    for(var i=0;i<n;i++){
+      var c=document.createElement("i");c.className="confetti";
+      c.style.left=Math.random()*100+"vw";
+      c.style.background=cols[i%cols.length];
+      c.style.setProperty("--dx",(Math.random()*160-80)+"px");
+      c.style.animationDuration=(2+Math.random()*2.5)+"s";
+      c.style.animationDelay=(Math.random()*.6)+"s";
+      document.body.appendChild(c);
+      setTimeout(function(el){el.remove()},5500,c);
+    }
+  }
+  /* candles */
+  var blow=document.getElementById("blow"),cake=document.getElementById("cake");
+  blow.addEventListener("click",function(){
+    var out=cake.classList.toggle("out");
+    blow.textContent=out?"Light them again":"Blow out the candles";
+    if(out)confetti(90);
+  });
+  setTimeout(function(){confetti(70)},1200);
+
+  /* game */
+  var arena=document.getElementById("arena"),slots=document.getElementById("slots"),
+      popsEl=document.getElementById("pops"),timeEl=document.getElementById("time"),
+      msg=document.getElementById("msg"),startBtn=document.getElementById("start");
+  var idx=0,pops=0,secs=0,spawn=null,clock=null,running=false;
+  function drawSlots(){
+    slots.innerHTML="";
+    for(var i=0;i<WORD.length;i++){
+      var s=document.createElement("div");
+      s.className="slot"+(i<idx?" on":"")+(i===idx&&running?" next":"");
+      s.textContent=WORD[i];slots.appendChild(s);
+    }
+  }
+  function makeBalloon(){
+    var b=document.createElement("button");
+    var need=Math.random()<.45;
+    var ch=need?WORD[idx]:WORD[Math.floor(Math.random()*WORD.length)];
+    b.className="balloon";b.type="button";b.textContent=ch;
+    b.setAttribute("aria-label","Balloon "+ch);
+    b.style.left=(Math.random()*(arena.clientWidth-64))+"px";
+    b.style.background=cols[Math.floor(Math.random()*cols.length)];
+    b.style.animationDuration=(5+Math.random()*3.5)+"s";
+    b.addEventListener("animationend",function(){b.remove()});
+    b.addEventListener("click",function(){hit(b,ch)});
+    arena.appendChild(b);
+  }
+  function hit(b,ch){
+    if(!running)return;
+    pops++;popsEl.textContent=pops;
+    b.remove();
+    if(ch===WORD[idx]){
+      idx++;drawSlots();
+      msg.className="msg";msg.textContent=idx<WORD.length?"Nice! Next letter: "+WORD[idx]:"";
+      if(idx===WORD.length)win();
+    }else{
+      msg.className="msg";msg.textContent="That one is "+ch+". Look for "+WORD[idx]+".";
+    }
+  }
+  function stop(){running=false;clearInterval(spawn);clearInterval(clock)}
+  function win(){
+    stop();
+    arena.innerHTML="";
+    msg.className="msg win";
+    msg.textContent="You spelled ALIZAY in "+secs+" seconds! Happy Birthday, sister!";
+    startBtn.textContent="Play again";
+    confetti(160);drawSlots();
+  }
+  function start(){
+    stop();arena.innerHTML="";idx=0;pops=0;secs=0;
+    popsEl.textContent=0;timeEl.textContent=0;msg.className="msg";msg.textContent="Pop A first!";
+    running=true;drawSlots();startBtn.textContent="Restart";
+    makeBalloon();
+    spawn=setInterval(makeBalloon,650);
+    clock=setInterval(function(){secs++;timeEl.textContent=secs},1000);
+  }
+  startBtn.addEventListener("click",start);
+  drawSlots();
+})();
+</script>
+</body>
+</html>
